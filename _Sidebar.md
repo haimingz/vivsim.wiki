@@ -1,2 +1,2 @@
-Theoies
+Theories
 - [[Lattice Boltzmann Method]]
