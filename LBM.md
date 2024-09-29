@@ -1,0 +1,1 @@
+![d2q9](figures/LBM_D2Q9.png)
