@@ -1,5 +1,6 @@
 [[Getting Started]]
-Theories
-- [[Theoretical Introduction]]
+
+Theoretical Background
+- [[General Introduction]]
 - [[Governing Equations]]
 - [[Equilibrium]]
