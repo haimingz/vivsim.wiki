@@ -1,6 +1,7 @@
-[[Getting Started]]
+Getting Started
+- [[Installation]]
 
-Theoretical Background
+Theories
 - [[General Introduction]]
 - [[Governing Equations]]
 - [[Equilibrium]]
