@@ -42,7 +42,7 @@ where the first two terms represent the advection, the third term represents ext
 
 LBM discretize the Boltzmann equation into the _Lattice Boltzmann Equation_:
 
-$$\tag{1}
+$$
 \dfrac{\partial{f_i}}{\partial{t}}
     + \boldsymbol{c_i} \cdot \dfrac{\partial{f_i}}{\partial{\boldsymbol{x}}}
 = \Omega_i + S_i
