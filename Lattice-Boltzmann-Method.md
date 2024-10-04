@@ -163,6 +163,7 @@ f_i^\mathrm{eq}=\rho{w_i}
 $$
 
 where $w_i$ are weighting coefficients associated with the discrete velocity. For low Ma conditions, it can further simply to
+
 $$
 f_i^\mathrm{eq}(\boldsymbol{x}, t)= w_i \rho + w_i \rho_0 \left[
     \dfrac{\boldsymbol{u}\cdot \boldsymbol{c}_i}{c_s^2}
@@ -170,6 +171,7 @@ f_i^\mathrm{eq}(\boldsymbol{x}, t)= w_i \rho + w_i \rho_0 \left[
     - \frac{\boldsymbol{u}\cdot\boldsymbol{u}}{2c_s^2}
 \right]
 $$
+
 where $\rho_0$ is the rest state density. 
 
 
@@ -206,12 +208,15 @@ $$
 The most basic collision model is the _Single Relaxation Time (SRT)_ model, or _BGK model_.
 
 The collision term can nevertheless be seen as a rate of variation, corresponding to a relaxation towards the equilibrium distribution. Thus, a reasonable approximation of this collision factor can be established:
+
 $$
 \Omega_\mathrm{BGK}(f) = -\frac{1}{\tau} (f-f^\mathrm{eq})
 $$
+
 where time constant $\tau$ is the relaxation time, which determines the speed of this equilibration. 
 
 The relaxation time $\tau$ is related to the kinematic shear viscosity $\nu$ as
+
 $$
 \nu = c_s^2(\tau-\frac{1}{2}), \qquad \tau=\frac{1}{2} + \frac{\nu}{c_s^2}
 $$
@@ -228,6 +233,7 @@ $$
 where $\bm{M}$ is the transformation matrix from the discrete velocity space to the moment space, and $\bm{S}$ is the relaxation rates matrix controls how the distribution relaxes to the equilibrium distribution.
 
 Normally, the transformation matrix is given by
+
 $$
 		\bm{M} = \begin{bmatrix}
 		1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
@@ -251,13 +257,16 @@ The force term
 $$
 S_i(\boldsymbol{x}, t) = \left(1-\frac{\Delta{t}}{2{\tau}}\right)F_i(\boldsymbol{x}, t)
 $$
+
 where 
+
 $$
 F_i = w_i\left[
     \frac{\boldsymbol{c}_{i}-\boldsymbol{u}}{c_s^2}+
     \frac{(\boldsymbol{c}_{i}\cdot\boldsymbol{u})\boldsymbol{c}_{i}}{c_s^4}
 \right]\cdot\boldsymbol{F}
 $$
+
 in which $\bm{F}(\bm{x})$ is the force field.
 
 For D2Q9 and in common lattice units,
@@ -276,20 +285,22 @@ $$
 \end{aligned}
 $$
 
-
-
 ## Mesoscopic and macroscopic properties
 
 The distribution function $f$ determines the macroscopic fluid properties (but not the other way around). For instance, in the force-free Boltzmann equation, the macroscopic mass density $\rho$ can be found as
+
 $$
 \rho(\boldsymbol{x},t) =
 \int f(\boldsymbol{x},\boldsymbol{\xi},t) \mathrm{d}^3 \boldsymbol{\xi}
 $$
+
 and the momentum density can be found as
+
 $$
 \rho(\boldsymbol{x},t)\boldsymbol{u}(\boldsymbol{x},t) =
 \int \boldsymbol{\xi}f(\boldsymbol{x},\boldsymbol{\xi},t) \mathrm{d}^3\boldsymbol{\xi}
 $$
+
 where $\boldsymbol{u}$ is the macroscopic fluid velocity, $\mathrm{d}^3 \boldsymbol{\xi} = \mathrm{d}\xi_x\mathrm{d}\xi_y\mathrm{d}\xi_z$.
 
 For the lattice Boltzmann equation, the velocity-discretized distribution function can also be related to macroscopic properties by similar equations:
