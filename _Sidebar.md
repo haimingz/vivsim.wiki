@@ -2,6 +2,6 @@ Getting Started
 - [[Installation]]
 
 Theories
-- [[General Introduction]]
-- [[Governing Equations]]
-- [[Equilibrium]]
+- [[Intro Without Math]]
+- [[Lattice Boltzmann Method]]
+- [[Immersed Boundary Method]]
