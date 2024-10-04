@@ -228,14 +228,14 @@ For D2Q9, $c_s=\frac{1}{\sqrt{3}}\frac{\Delta{x}}{\Delta{t}}$.
 
 The multiple relaxation time (MRT) model is more stable than the SRT model. It is given by
 $$
-\Omega_i = -\bm{M}^{-1} \bm{S} \bm{M} (f - f^{eq})
+\Omega_i = -\boldsymbol{M}^{-1} \boldsymbol{S} \boldsymbol{M} (f - f^{eq})
 $$
-where $\bm{M}$ is the transformation matrix from the discrete velocity space to the moment space, and $\bm{S}$ is the relaxation rates matrix controls how the distribution relaxes to the equilibrium distribution.
+where $\boldsymbol{M}$ is the transformation matrix from the discrete velocity space to the moment space, and $\boldsymbol{S}$ is the relaxation rates matrix controls how the distribution relaxes to the equilibrium distribution.
 
 Normally, the transformation matrix is given by
 
 $$
-		\bm{M} = \begin{bmatrix}
+		\boldsymbol{M} = \begin{bmatrix}
 		1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
 		-4 & -1 & -1 & -1 & -1 & 2 & 2 & 2 & 2 \\
 		4 & -2 & -2 & -2 & -2 & 1 & 1 & 1 & 1 \\
@@ -248,7 +248,7 @@ $$
 	\end{bmatrix}.
 $$
 
-The relaxation rates matrix $\bm{S}$ is determined as $\bm{S} = \mathrm{diag}(1,1.4,1.4,1,1.2,1,1.2, \Delta{t}/\tau,\Delta{t}/\tau)$.
+The relaxation rates matrix $\boldsymbol{S}$ is determined as $\boldsymbol{S} = \mathrm{diag}(1,1.4,1.4,1,1.2,1,1.2, \Delta{t}/\tau,\Delta{t}/\tau)$.
 
 ## Force term
 
@@ -267,7 +267,7 @@ F_i = w_i\left[
 \right]\cdot\boldsymbol{F}
 $$
 
-in which $\bm{F}(\bm{x})$ is the force field.
+in which $\boldsymbol{F}(\boldsymbol{x})$ is the force field.
 
 For D2Q9 and in common lattice units,
 
