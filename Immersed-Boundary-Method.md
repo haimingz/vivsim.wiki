@@ -3,7 +3,7 @@
 The multi-direct forcing method is adopted in this study to calculate the forcing term. In each time step, we first calculate the uncorrected fluid velocity by
 
 $$
-\bm{u} = \sum_{i} f_i \bm{c}_i.
+\boldsymbol{u} = \sum_{i} f_i \boldsymbol{c}_i.
 $$
 
 Then, the algorithm iteratively corrects the fluid velocity field to satisfy the no-slip boundary condition. In the $m$-th iteration, the calculation is performed as follows:
@@ -11,7 +11,7 @@ Then, the algorithm iteratively corrects the fluid velocity field to satisfy the
 Step 1: Interpolate the Eulerian fluid velocity to the Lagrangian boundary by
 
 $$
-\bm{u}_b^{(m)} = \sum_{\bm{x}} \bm{u}^{(m)} \delta\left(\bm{x} - \bm{r}_j^{(m)}\right)\Delta{x}^2.
+\boldsymbol{u}_b^{(m)} = \sum_{\boldsymbol{x}} \boldsymbol{u}^{(m)} \delta\left(\boldsymbol{x} - \boldsymbol{r}_j^{(m)}\right)\Delta{x}^2.
 $$
 
 where $\delta = \phi(x)\phi(y)/\Delta{x}^2$ is the kernel function in 2D with $\phi(x)$ being the 1D delta function. The range-3 delta function is adopted in this study, which is given by
@@ -28,21 +28,21 @@ $$
 Step 2: Calculate the correction force by
 
 $$
-\bm{F}_b^{(m)} = \frac{2\rho}{\Delta{t}}[\dot{\bm{r}}^{(m)} - \bm{u}_b^{(m)}].
+\boldsymbol{F}_b^{(m)} = \frac{2\rho}{\Delta{t}}[\dot{\boldsymbol{r}}^{(m)} - \boldsymbol{u}_b^{(m)}].
 $$
 
-where $\dot{\bm{r}}$ is the velocity of the solid boundary.
+where $\dot{\boldsymbol{r}}$ is the velocity of the solid boundary.
 
 Step 3: Spread the correction force to the Eulerian fluid nodes by
 
 $$
-\bm{F}^{(m)} = \sum_{j} \bm{F}_b^{(m)} \delta\left(\bm{x} - \bm{r}^{(m)}_j\right)\Delta{x}^2.
+\boldsymbol{F}^{(m)} = \sum_{j} \boldsymbol{F}_b^{(m)} \delta\left(\boldsymbol{x} - \boldsymbol{r}^{(m)}_j\right)\Delta{x}^2.
 $$
 
 Step 4: Calculate the corrected fluid velocity by
 
 $$
-\bm{u}^{(m+1)} = \bm{u}^{(m)} + \frac{\bm{F}^{(m)}\Delta{t}}{2\rho}.
+\boldsymbol{u}^{(m+1)} = \boldsymbol{u}^{(m)} + \frac{\boldsymbol{F}^{(m)}\Delta{t}}{2\rho}.
 $$
 
 Step 5: Repeat steps 2-4 until the correction force is sufficiently small or the maximum iteration number is reached. In this study, the maximum iteration number is set to 5 to balance accuracy and efficiency.
@@ -50,13 +50,13 @@ Step 5: Repeat steps 2-4 until the correction force is sufficiently small or the
 The final correction force is given by
 
 $$
-\bm{F} = \sum_m \bm{F}^{(m)}.
+\boldsymbol{F} = \sum_m \boldsymbol{F}^{(m)}.
 $$
 
 The hydrodynamic force exerted on the solid is calculated by
 
 $$
-\bm{F}' = -\sum_j\sum_m \bm{F}_b^{(m)}(\bm{r}_j) \Delta{s}
+\boldsymbol{F}' = -\sum_j\sum_m \boldsymbol{F}_b^{(m)}(\boldsymbol{r}_j) \Delta{s}
 $$
 
 where $\Delta{s}$ is the arc length of the Lagrangian boundary segment.
