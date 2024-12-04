@@ -7,18 +7,18 @@ The key variable in Boltzmann equation is the distribution function $f(\boldsymb
 The total derivative of the distribution function, by definition, can be expressed as
 
 $$
-\begin{aligned}
-\dfrac{\mathrm{d}f}{\mathrm{d}t} &=
+\dfrac{\mathrm{d}f}{\mathrm{d}t} =
 \dfrac{\partial{f}}{\partial{t}} +
 \dfrac{\partial{f}}{\partial{\boldsymbol{x}}}\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} +
-\dfrac{\partial{f}}{\partial{\boldsymbol{\xi}}}\dfrac{\mathrm{d}\boldsymbol{\xi}}{\mathrm{d}t} \\ \\
-&=\dfrac{\partial{f}}{\partial{t}}
-    + \boldsymbol{\xi} \cdot \dfrac{\partial{f}}{\partial{\boldsymbol{x}}}
-    + \frac{F}{\rho} \cdot \dfrac{\partial{f}}{\partial{\boldsymbol{\xi}}}
-\end{aligned}
+\dfrac{\partial{f}}{\partial{\boldsymbol{\xi}}}\dfrac{\mathrm{d}\boldsymbol{\xi}}{\mathrm{d}t}.
 $$
 
-where $F$ is the external force affecting the velocity, and $\rho$ is the density of the fluid. Using the common notation $\Omega(f) = \mathrm{d}f/\mathrm{d}t$ for internal effects (i.e. collisions), we get the _Boltzmann Equation_:
+Given that 
+$$\partial{f}/\partial{\boldsymbol{x}}=\boldsymbol{\xi}$$
+$$\partial{F}/\partial{\rho}=\partial{\boldsymbol{\xi}}/\partial{t}$$
+$$\mathrm{d}f/\mathrm{d}t := \Omega(f)$$ 
+
+we have the _Boltzmann Equation_:
 
 $$
 \dfrac{\partial{f}}{\partial{t}}
@@ -27,16 +27,7 @@ $$
 = \Omega(f)
 $$
 
-or
-
-$$
-\dfrac{\partial{f}}{\partial{t}}
-    + \boldsymbol{\xi} \cdot \nabla_{\boldsymbol{x}}f
-    + \frac{F}{\rho} \cdot \nabla_{\boldsymbol{\xi}}f = \Omega(f)
-$$
-
-where the first two terms represent the advection, the third term represents external forces affecting the particles, and the term on the right-hand-side is a source term representing the local redistribution due to internal collisions. 
-
+where $F$ is the external force, $\rho$ is the density of the fluid, and $\Omega$
 
 ## Lattice Boltzmann Equation 
 
@@ -273,15 +264,15 @@ For D2Q9 and in common lattice units,
 
 $$
 \begin{aligned}
-    &F_0=F_x (-3u_x) + F_y (-3 u_y) \\
-    &F_1=F_x (6u_x + 3) + F_y (3 u_y) \\
-    &F_2=F_y (6u_y + 3) + F_x (3 u_x) \\
-    &F_3=F_x (6u_x - 3) + F_y (-3 u_y) \\
-    &F_4=F_y (6u_y - 3) + F_x (-3 u_x) \\
-    &F_5=F_x (6u_x + 9 u_y + 3) + F_y (9 u_x + 6 u_y + 3) \\
-    &F_6=F_x (6u_x - 9 u_y - 3) + F_y (-9 u_x + 6 u_y + 3) \\
-    &F_7=F_x (6u_x + 9 u_y - 3) + F_y (9 u_x + 6 u_y - 3) \\
-    &F_8=F_x (6u_x - 9 u_y + 3) + F_y (-9 u_x + 6 u_y - 3) \\
+    &F_0= \frac{4}{3}[- F_x u_x - F_y u_y] \\
+    &F_1= \frac{1}{3}[ F_x (2u_x + 1) + F_y u_y] \\
+    &F_2= \frac{1}{3}[F_y (2u_y + 1) + F_x u_x] \\
+    &F_3= \frac{1}{3}[F_x (2u_x - 1) - F_y u_y] \\
+    &F_4= \frac{1}{3}[F_y (2u_y - 1) - F_x u_x] \\
+    &F_5= \frac{1}{12}[F_x (2u_x + 3 u_y + 1) + F_y ( 3 u_x + 2 u_y + 1)] \\
+    &F_6= \frac{1}{12}[F_x (2u_x - 3 u_y - 1) + F_y (-3 u_x + 2 u_y + 1)] \\
+    &F_7= \frac{1}{12}[F_x (2u_x + 3 u_y - 1) + F_y ( 3 u_x + 2 u_y - 1)] \\
+    &F_8= \frac{1}{12}[F_x (2u_x - 3 u_y + 1) + F_y (-3 u_x + 2 u_y - 1)] \\
 \end{aligned}
 $$
 
