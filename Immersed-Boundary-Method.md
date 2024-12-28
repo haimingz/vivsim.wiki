@@ -14,7 +14,7 @@ $$
 \boldsymbol{u}_b^{(m)} = \sum_{\boldsymbol{x}} \boldsymbol{u}^{(m)} \delta\left(\boldsymbol{x} - \boldsymbol{r}_j^{(m)}\right)\Delta{x}^2.
 $$
 
-where $\delta = \phi(x)\phi(y)/\Delta{x}^2$ is the kernel function in 2D with $\phi(x)$ being the 1D delta function. The range-3 delta function is adopted in this study, which is given by
+where $\delta = \phi(x)\phi(y)/\Delta{x}^2$ is the kernel function in 2D with $\phi(x)$ being the 1D delta function. For example, a range-3 delta function is given by
 
 $$
 \phi(x) =
@@ -45,7 +45,7 @@ $$
 \boldsymbol{u}^{(m+1)} = \boldsymbol{u}^{(m)} + \frac{\boldsymbol{F}^{(m)}\Delta{t}}{2\rho}.
 $$
 
-Step 5: Repeat steps 2-4 until the correction force is sufficiently small or the maximum iteration number is reached. In this study, the maximum iteration number is set to 5 to balance accuracy and efficiency.
+Step 5: Repeat steps 2-4 until the correction force is sufficiently small or the maximum iteration number is reached. 
 
 The final correction force is given by
 
@@ -60,3 +60,5 @@ $$
 $$
 
 where $\Delta{s}$ is the arc length of the Lagrangian boundary segment.
+ 
+It should be noted that this hydrodynamic force includes the forces from both external and internal fluid. Therefore, additional treatment is needed to exclude the effect of internal fluid. 

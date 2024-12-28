@@ -176,7 +176,7 @@ $$
 \end{cases}
 $$
 
-And the expression of $f^\mathrm{eq}$ reads explicitly (in common lattice units) as
+<!-- And the expression of $f^\mathrm{eq}$ reads explicitly (in common lattice units) as
 
 $$
 \begin{aligned}
@@ -190,7 +190,7 @@ $$
     &f_7^\mathrm{eq}= \frac{\rho}{36}\left[1-3(u_x+u_y)+3(u_x^2+u_y^2)+9u_xu_y \right]\\
     &f_8^\mathrm{eq}= \frac{\rho}{36}\left[1+3(u_x-u_y)+3(u_x^2+u_y^2)-9u_xu_y \right]\\
 \end{aligned}
-$$
+$$ -->
 
 ### Collision operators
 
@@ -243,13 +243,13 @@ The relaxation rates matrix $\boldsymbol{S}$ is determined as $\boldsymbol{S} = 
 
 ## Force term
 
-The force term
+The force term, according to Guo's forcing scheme, is given by
 
 $$
 S_i(\boldsymbol{x}, t) = \left(1-\frac{\Delta{t}}{2{\tau}}\right)F_i(\boldsymbol{x}, t)
 $$
 
-where 
+where $F_i$ is the forces discretized into lattice directions and is given by
 
 $$
 F_i = w_i\left[
@@ -260,7 +260,7 @@ $$
 
 in which $\boldsymbol{F}(\boldsymbol{x})$ is the force field.
 
-For D2Q9 and in common lattice units,
+<!-- For D2Q9 and in common lattice units,
 
 $$
 \begin{aligned}
@@ -274,7 +274,7 @@ $$
     &F_7= \frac{1}{12}[F_x (2u_x + 3 u_y - 1) + F_y ( 3 u_x + 2 u_y - 1)] \\
     &F_8= \frac{1}{12}[F_x (2u_x - 3 u_y + 1) + F_y (-3 u_x + 2 u_y - 1)] \\
 \end{aligned}
-$$
+$$ -->
 
 ## Mesoscopic and macroscopic properties
 
